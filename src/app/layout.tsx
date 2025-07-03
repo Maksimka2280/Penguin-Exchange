@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { ReactNode } from 'react';
 import { fonts } from '@shared/styles/font';
-import { Providers } from '@components';
+import { Header, Providers } from '@components';
 import '@shared/styles/globals.scss';
 
 export const metadata: Metadata = {
@@ -17,7 +17,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={fonts}>
-        <main>
+        <div className="sticky px-[30px] pt-[30px] z-50">
+          <Header />
+        </div>
+
+        <main className="bg-black">
           <Providers>{children}</Providers>
         </main>
       </body>

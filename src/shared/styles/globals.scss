@@ -3,6 +3,7 @@
 @tailwind utilities;
 @import './modules/reset';
 @import './modules/variables';
+@import './blocks/main-content.scss';
 
 *::-webkit-scrollbar-track {
   @apply hidden
@@ -22,4 +23,5 @@ html, body {
 
 body {
   @apply box-border;
+  background: black !important;
 }
