@@ -17,11 +17,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={fonts}>
-        <div className="sticky px-[30px] pt-[30px] z-50">
-          <Header />
-        </div>
-
         <main className="bg-black">
+          <div className="sticky top-0  px-[10px] sm:px-[30px] pt-[30px] z-[60]">
+            <Header />
+          </div>
           <Providers>{children}</Providers>
         </main>
       </body>

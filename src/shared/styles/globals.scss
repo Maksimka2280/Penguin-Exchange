@@ -4,18 +4,8 @@
 @import './modules/reset';
 @import './modules/variables';
 @import './blocks/main-content.scss';
+@import './blocks/main-header.scss';
 
-*::-webkit-scrollbar-track {
-  @apply hidden
-}
-
-::-webkit-scrollbar {
-  @apply w-[3px] h-[3px];
-}
-
-::-webkit-scrollbar-thumb {
-  @apply rounded-[20px] bg-primary
-}
 
 html, body {
   @apply h-full;
@@ -24,4 +14,40 @@ html, body {
 body {
   @apply box-border;
   background: black !important;
+}
+
+button{
+  cursor: pointer;
+}
+html {
+  scroll-behavior: smooth;
+}
+
+/* Для Webkit-браузеров (Chrome, Edge, Opera, Safari) */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #111;       /* темный трек */
+}
+
+::-webkit-scrollbar-thumb {
+  background: #8080806c; /* неон градиент */
+  border-radius: 4px;
+    transition: 1s;
+}
+
+
+
+/* Убираем стрелки в Chrome, Safari, Edge, Opera */
+input[type=number]::-webkit-outer-spin-button,
+input[type=number]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Убираем стрелки в Firefox */
+input[type=number] {
+  -moz-appearance: textfield;
 }

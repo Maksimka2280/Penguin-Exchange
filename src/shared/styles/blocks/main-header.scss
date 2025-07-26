@@ -1,0 +1,12 @@
+.title-peng {
+    display: block;
+}
+.main-header__navigation{
+    display: block;
+}
+@media (max-width: 1100px) {
+    .title-peng,.main-header__navigation {
+        display: none;
+    }
+    
+}

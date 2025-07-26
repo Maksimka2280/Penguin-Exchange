@@ -1,0 +1,19 @@
+<svg width="52" height="52" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+<foreignObject x="-112.2" y="-112.2" width="276.4" height="276.4"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(56.1px);clip-path:url(#bgblur_0_2026_385_clip_path);height:100%;width:100%"></div></foreignObject><g data-figma-bg-blur-radius="112.2">
+<rect x="0.5" y="0.5" width="51" height="51" rx="25.5" fill="white" fill-opacity="0.1"/>
+<rect x="0.5" y="0.5" width="51" height="51" rx="25.5" stroke="url(#paint0_linear_2026_385)"/>
+<rect x="0.5" y="0.5" width="51" height="51" rx="25.5" stroke="url(#paint1_linear_2026_385)"/>
+</g>
+<path d="M26 31C25.6055 31 25.2857 30.6922 25.2857 30.3125L25.2857 22.3473L22.2194 25.2986C21.9404 25.5671 21.4882 25.5671 21.2092 25.2986C20.9303 25.0302 20.9303 24.5949 21.2092 24.3264L25.4949 20.2014C25.7739 19.9329 26.2261 19.9329 26.5051 20.2014L30.7908 24.3264C31.0697 24.5948 31.0697 25.0302 30.7908 25.2986C30.5118 25.5671 30.0596 25.5671 29.7806 25.2986L26.7143 22.3473L26.7143 30.3125C26.7143 30.6922 26.3945 31 26 31Z" fill="white"/>
+<defs>
+<clipPath id="bgblur_0_2026_385_clip_path" transform="translate(112.2 112.2)"><rect x="0.5" y="0.5" width="51" height="51" rx="25.5"/>
+</clipPath><linearGradient id="paint0_linear_2026_385" x1="-0.33913" y1="-13.5652" x2="22.8212" y2="-13.2884" gradientUnits="userSpaceOnUse">
+<stop stop-color="#383838"/>
+<stop offset="1" stop-color="#383838" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="paint1_linear_2026_385" x1="30.5217" y1="98.7247" x2="53.7095" y2="98.4839" gradientUnits="userSpaceOnUse">
+<stop stop-color="#383838" stop-opacity="0"/>
+<stop offset="1" stop-color="#383838"/>
+</linearGradient>
+</defs>
+</svg>

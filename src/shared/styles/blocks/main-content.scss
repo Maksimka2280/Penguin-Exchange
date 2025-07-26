@@ -4,15 +4,20 @@
   background-position: center;
   background-repeat: no-repeat;
   min-height: 100vh;
+  margin-top: -120px;
+}
 
-  margin-top: -120px; 
-
+@media (max-width: 640px) {
+  .main-content {
+    background-image: url('/img/mobile-bg.png');
+  }
 }
 
 @keyframes marquee {
   0% {
     transform: translateX(0%);
   }
+
   100% {
     transform: translateX(-50%);
   }
@@ -20,4 +25,90 @@
 
 .animate-marquee {
   animation: marquee 30s linear infinite;
+}
+
+.bg-responsive {
+  background-image: url('/img/bg-blockj-bigpng.png');
+}
+
+@media (max-width: 1020px) {
+  .bg-responsive {
+    background-image: url('/img/Group 1321317339.svg');
+    background-size: 350px 350px;
+    background-repeat: no-repeat;
+    background-position: -12px 90px;
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-1030px);
+  }
+}
+
+@media (max-width: 640px) {
+  .marquee-animation {
+    animation-name: marquee !important;
+    animation-timing-function: linear !important;
+    animation-iteration-count: infinite !important;
+    animation-fill-mode: forwards !important;
+    animation-duration: 12s !important;
+  }
+}
+
+@media (min-width: 641px) {
+  .marquee-animation {
+    animation-name: none !important;
+  }
+}
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDot {
+  0%, 50% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+
+.animate-fadeInUp {
+  animation: fadeInUp 2.5s ease forwards;
+}
+
+.animate-fadeInDot {
+  animation: fadeInDot 2.7s ease infinite;
+}
+
+.animation-delay-\[100ms\] {
+  animation-delay: 1000ms;
+}
+.animation-delay-\[200ms\] {
+  animation-delay: 1000ms;
+}
+.animation-delay-\[300ms\] {
+  animation-delay: 1000ms;
+}
+.animation-delay-\[400ms\] {
+   animation-delay: 1000ms;
+}
+.animation-delay-\[500ms\] {
+  animation-delay: 1000ms;
+}
+.animation-delay-\[600ms\] {
+    animation-delay: 1000ms;
 }

@@ -1,6 +1,5 @@
 import { Ubuntu } from 'next/font/google';
 
-
 const ubuntu = Ubuntu({
   subsets: ['latin'],
   variable: '--font-ubuntu',
