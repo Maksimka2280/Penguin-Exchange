@@ -43,7 +43,7 @@ export default function Home() {
   const [receiveCurrency, setReceiveCurrency] = useState('USDT');
   const [sendAmount, setSendAmount] = useState('');
   const [receiveAmount, setReceiveAmount] = useState('');
-  const [price, setPrice] = useState<number | null>(null);\
+  const [price, setPrice] = useState<number | null>(null);
   async function fetchPrice(pair: string): Promise<number | null> {
     try {
       const res = await fetch(`https://api.binance.com/api/v3/ticker/price?symbol=${pair}`);
