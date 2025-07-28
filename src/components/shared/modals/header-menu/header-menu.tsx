@@ -8,6 +8,9 @@ type Props = {
 };
 
 const ModalMenu = ({ onClose, onOpenRegister }: Props) => {
+  const handleNavClick = () => {
+    onClose();
+  };
   return (
     <div className="fixed inset-0 bg-black bg-opacity-60 z-50 flex items-start pt-[40px] justify-center px-4">
       <div className="bg-[#1A1A1A] rounded-[30px] w-full  px-4 sm:px-6 py-6 relative text-white">
@@ -29,15 +32,27 @@ const ModalMenu = ({ onClose, onOpenRegister }: Props) => {
 
         <nav className="flex flex-col gap-3 text-[12px]">
           {['О нас', 'Панель управления', 'Калькулятор', 'Отзывы'].map(item => (
-            <button
+            <a
               key={item}
+              href={
+                item === 'Калькулятор'
+                  ? '/#calc'
+                  : item === 'Отзывы'
+                    ? '/#feedback'
+                    : item === 'О нас'
+                      ? '/#our-team'
+                      : '#'
+              }
               className="w-full h-[35px] flex items-center justify-between rounded-[35px] border border-[#383838] backdrop-blur-[121px] bg-white/10 px-4 py-3"
+              onClick={handleNavClick} 
             >
               <span>{item}</span>
               <ArrowRight size={15} />
-            </button>
+            </a>
           ))}
         </nav>
+
+
 
         <div className="flex justify-start gap-4 mt-6">
           <div className="flex gap-[10px] h-[43px]">
