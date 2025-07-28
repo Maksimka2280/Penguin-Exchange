@@ -7,7 +7,7 @@ export const Footer = () => {
     <footer
       className="lg:px-[50px] px-[10px]"
       style={{
-        backgroundImage: "url('/img/bg-blur.png')",
+        backgroundImage: 'url(\'/img/bg-blur.png\')',
       }}
     >
       <div className=" w-full mx-auto flex flex-wrap md:flex-nowrap justify-center lg:justify-between items-center gap-y-8 gap-x-8 mt-[60px] md:mt-[130px] mb-[30px] pt-[32px] ">

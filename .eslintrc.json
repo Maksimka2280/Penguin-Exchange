@@ -12,8 +12,7 @@
     "plugin:@typescript-eslint/strict",
     "plugin:@typescript-eslint/stylistic",
     "plugin:@typescript-eslint/stylistic-type-checked",
-    "plugin:import/typescript",
-    "prettier"
+    "plugin:import/typescript"
   ],
   "ignorePatterns": [
     "dist",
@@ -28,7 +27,6 @@
   "plugins": [
     "@typescript-eslint",
     "react-refresh",
-    "prettier",
     "import"
   ],
   "rules": {
@@ -38,7 +36,7 @@
     "jsx-quotes": ["warn", "prefer-double"],
     "comma-dangle": ["error", "always-multiline"],
     "prettier/prettier": [
-      "error",
+      "off",
       {
         "arrowParens": "avoid",
         "bracketSpacing": true,

@@ -138,7 +138,7 @@ export default function Home() {
         <div
           className="absolute inset-0 z-0"
           style={{
-            backgroundImage: "url('/img/backroundImg.png')",
+            backgroundImage: 'url(\'/img/backroundImg.png\')',
             backgroundSize: 'cover',
             backgroundPosition: 'center',
             backgroundRepeat: 'no-repeat',

@@ -44,16 +44,13 @@ const ModalMenu = ({ onClose, onOpenRegister }: Props) => {
                       : '#'
               }
               className="w-full h-[35px] flex items-center justify-between rounded-[35px] border border-[#383838] backdrop-blur-[121px] bg-white/10 px-4 py-3"
-              onClick={handleNavClick} 
+              onClick={handleNavClick}
             >
               <span>{item}</span>
-              <ArrowRight size={15} />
+              <ArrowRight size={14.5} />
             </a>
           ))}
         </nav>
-
-
-
         <div className="flex justify-start gap-4 mt-6">
           <div className="flex gap-[10px] h-[43px]">
             <img src="/icon/vk.svg" alt="VK" />
