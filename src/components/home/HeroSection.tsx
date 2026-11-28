@@ -6,7 +6,7 @@ import { useLanguage } from '@/shared/i18n/LanguageProvider';
 
 export function HeroSection() {
   const { currencies, activeIndex } = useActiveCurrency();
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
 
   const currencyTicker = (spacing: string) => (
     <ul className="flex items-center text-[15px] font-light">
@@ -39,7 +39,13 @@ export function HeroSection() {
       />
       <main className="main-content relative z-10 flex flex-col items-center justify-center min-h-screen animate-fadeInUp">
         <div className="flex flex-col sm:flex-row items-center sm:items-end" id="main">
-          <h1 className="text-white text-[76px] sm:text-[100px] 2xl:text-[270px] xl:text-[200px] leading-none">
+          <h1
+            className={`text-white leading-none ${
+              language === 'en'
+                ? 'text-[56px] sm:text-[64px] xl:text-[130px] 2xl:text-[180px]'
+                : 'text-[76px] sm:text-[100px] xl:text-[200px] 2xl:text-[270px]'
+            }`}
+          >
             {t('heroTitle')}
           </h1>
           <div className="flex flex-col pb-[17px]">
@@ -49,7 +55,13 @@ export function HeroSection() {
             >
               {currencyTicker('mx-5')}
             </div>
-            <h2 className="text-[76px] 2xl:text-center sm:text-[60px] 2xl:text-[150px] xl:text-[100px] text-[#505050] leading-none mt-0 ml-[15px]">
+            <h2
+              className={`2xl:text-center text-[#505050] leading-none mt-0 ml-[15px] ${
+                language === 'en'
+                  ? 'text-[52px] sm:text-[45px] xl:text-[75px] 2xl:text-[110px]'
+                  : 'text-[76px] sm:text-[60px] xl:text-[100px] 2xl:text-[150px]'
+              }`}
+            >
               {t('heroSubtitle')}
             </h2>
           </div>
