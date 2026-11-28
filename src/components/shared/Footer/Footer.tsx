@@ -1,8 +1,11 @@
-import { Language } from '../modals/Language';
+'use client';
+
 import { Login } from '../modals/User/Login';
 import { ArrowRight } from 'lucide-react';
+import { useLanguage } from '@/shared/i18n/LanguageProvider';
 
 export const Footer = () => {
+  const { t } = useLanguage();
   return (
     <footer
       className="lg:px-[50px] px-[10px]"
@@ -32,7 +35,7 @@ export const Footer = () => {
               href="#our-team"
               className="w-[300px] hover:underline lg:w-full lg:h-full h-[35px] flex items-center  justify-between rounded-[35px] lg:rounded-0 border border-[#383838] lg:border-0 backdrop-blur-[121px] bg-white/10 md:backdrop-blur-0 md:bg-transparent  px-4 lg:px-0"
             >
-              <span>О нас</span>
+              <span>{t('navAbout')}</span>
               <span className="block lg:hidden">
                 <ArrowRight size={15} />
               </span>
@@ -41,7 +44,7 @@ export const Footer = () => {
               href="#calc"
               className="w-[300px] hover:underline lg:w-full lg:h-full h-[35px] flex items-center  justify-between rounded-[35px] lg:rounded-0 border border-[#383838] lg:border-0 backdrop-blur-[121px] bg-white/10 md:backdrop-blur-0 md:bg-transparent  px-4 lg:px-0"
             >
-              Калькулятор
+              {t('navCalculator')}
               <span className="block lg:hidden">
                 <ArrowRight size={15} />
               </span>
@@ -52,7 +55,7 @@ export const Footer = () => {
               href="#calc"
               className="w-[300px] hover:underline lg:w-full lg:h-full h-[35px] flex items-center  justify-between rounded-[35px] lg:rounded-0 border border-[#383838] lg:border-0 backdrop-blur-[121px] bg-white/10 md:backdrop-blur-0 md:bg-transparent  px-4 lg:px-0"
             >
-              <span>Панель управления</span>
+              <span>{t('navDashboard')}</span>
               <span className="block lg:hidden">
                 <ArrowRight size={15} />
               </span>
@@ -61,7 +64,7 @@ export const Footer = () => {
               href="#calc"
               className="w-[300px] hover:underline lg:w-full lg:h-full h-[35px] flex items-center  justify-between rounded-[35px] lg:rounded-0 border border-[#383838] lg:border-0 backdrop-blur-[121px] bg-white/10 md:backdrop-blur-0 md:bg-transparent  px-4 lg:px-0"
             >
-              <span>Отзывы</span>
+              <span>{t('navReviews')}</span>
               <span className="block lg:hidden">
                 <ArrowRight size={15} />
               </span>
@@ -81,11 +84,10 @@ export const Footer = () => {
           </div>
           <div className="flex items-center gap-0 lg:gap-[10px]">
             <a href="#main" className="text-[#4d4d4d] text-[15px] flex items-center gap-[15px]">
-              <span className="hidden xl:block">на главную</span>{' '}
+              <span className="hidden xl:block">{t('goHome')}</span>{' '}
               <img src="/img/arrow-globall.svg" alt="" className="sm:h-[50px] h-[38px]" />
             </a>
             <div className="flex gap-[10px] ">
-              <Language />
               <div className="hidden xl:block">
                 <Login />
               </div>
@@ -96,10 +98,10 @@ export const Footer = () => {
       <div className="h-[1px] w-full  bg-[#303030]"></div>
 
       <div className="text-[#4d4d4d]  w-full px-4 mx-auto flex flex-col sm:flex-row gap-[25px] sm:gap-0 items-center justify-between sm:items-center flex-wrap py-[40px]">
-        <p>Политика конфиденциальности</p>
-        <p>ИП Имя Фамилия Отчество</p>
-        <p>ИНН: 744714086260</p>
-        <p>Разработка сайта</p>
+        <p>{t('privacyPolicy')}</p>
+        <p>{t('soleProprietor')}</p>
+        <p>{t('taxId')}: 744714086260</p>
+        <p>{t('websiteDevelopment')}</p>
       </div>
     </footer>
   );

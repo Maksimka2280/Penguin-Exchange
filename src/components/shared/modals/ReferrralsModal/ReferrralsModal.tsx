@@ -2,10 +2,11 @@
 'use client';
 import { X } from 'lucide-react';
 import { useEffect } from 'react';
-import { Language } from '../Language';
 import { ReferalsModal } from '../../referals/referalsModal';
+import { useLanguage } from '@/shared/i18n/LanguageProvider';
 
 export const ReferalsMModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) => {
+  const { t } = useLanguage();
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = 'hidden';
@@ -33,7 +34,7 @@ export const ReferalsMModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: 
               }}
               className="hover:underline transition-all"
             >
-              О нас
+              {t('navAbout')}
             </a>
             <a
               href="#calc"
@@ -44,7 +45,7 @@ export const ReferalsMModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: 
               }}
               className="hover:underline transition-all"
             >
-              Калькулятор
+              {t('navCalculator')}
             </a>
             <a
               href="#feedback"
@@ -55,7 +56,7 @@ export const ReferalsMModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: 
               }}
               className="hover:underline transition-all"
             >
-              Отзывы
+              {t('navReviews')}
             </a>
             <a
               href="#dashboard"
@@ -66,7 +67,7 @@ export const ReferalsMModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: 
               }}
               className="hover:underline transition-all"
             >
-              Панель управления
+              {t('navDashboard')}
             </a>
           </div>
 
@@ -75,9 +76,6 @@ export const ReferalsMModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: 
               <button>
                 <img src="/img/Vector-Photoroom1.svg" alt="Logo" />
               </button>
-            </div>
-            <div className="flex items-center gap-[10px]">
-              <Language />
             </div>
             <button
               onClick={onClose}
@@ -89,11 +87,10 @@ export const ReferalsMModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: 
         </div>
 
         <h1 className="lg:text-[52px] text-[25px] text-left  lg:mt-[30px] mb-[20px] text-white">
-          Твои рефералы
+          {t('yourReferrals')}
         </h1>
         <p className="text-[11px] sm:text-[20px] text-[#FFFFFFB2] lg:mb-[50px] mb-[20px] font-light w-full max-w-[900px]">
-          Приглашай своих друзей и знакомых и зарабатывай на их обмене. Размер вознаграждения
-          зависит от твоего статуса, подробнее про статусы можно почитать по ссылке.
+          {t('referralsDescription')}
         </p>
         <div className="w-full flex flex-wrap gap-6">
           <ReferalsModal />

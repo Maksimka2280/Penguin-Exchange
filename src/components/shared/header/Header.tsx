@@ -1,18 +1,28 @@
 'use client';
 import { useState } from 'react';
-import Modal_menu from '../modals/header-menu/header-menu';
+import { AnimatePresence } from 'framer-motion';
 import { Language } from '../modals/Language';
+import Modal_menu from '../modals/header-menu/header-menu';
 import { Login } from '../modals/User/Login';
 import { RegisterModal } from '../modals/User/Register';
+import { AuthModalPanel } from '../modals/User/AuthModalPanel';
+import { LoginForm } from '../modals/User/LoginForm';
 import Link from 'next/link';
+import { useLanguage } from '@/shared/i18n/LanguageProvider';
 
 export const Header = () => {
   const [showMenu, setShowMenu] = useState(false);
   const [showRegister, setShowRegister] = useState(false);
+  const [showLogin, setShowLogin] = useState(false);
+  const { t } = useLanguage();
 
   const openRegisterFromMenu = () => {
     setShowMenu(false); // закрыть меню
     setShowRegister(true); // открыть регистрацию
+  };
+  const openLoginFromMenu = () => {
+    setShowMenu(false);
+    setShowLogin(true);
   };
 
   return (
@@ -38,30 +48,35 @@ export const Header = () => {
             <ul className="flex gap-[53px] text-[15px] font-[300]">
               <li className="cursor-pointer">
                 <Link href="/#our-team" className="hover:underline">
-                  О нас
+                  {t('navAbout')}
                 </Link>
               </li>
               <li className="cursor-pointer">
                 <Link href="/#calc" className="hover:underline">
-                  Калькулятор
+                  {t('navCalculator')}
                 </Link>
               </li>
               <li className="cursor-pointer">
                 <Link href="/#feedback" className="hover:underline">
-                  Отзывы
+                  {t('navReviews')}
                 </Link>
               </li>
-              <li className="cursor-pointer hover:underline">Панель управления</li>
+              <li className="cursor-pointer hover:underline">{t('navDashboard')}</li>
             </ul>
           </nav>
 
           <div className="flex gap-[10px] w-full lg:w-[200px] justify-between lg:justify-end">
-            <div className="order-1 ">
+            <div className="order-1">
               <Language />
             </div>
             <div className="order-2 flex gap-[10px] mr-[10px]">
               <Login />
-              <button onClick={() => setShowMenu(true)}>
+              <button
+                type="button"
+                onClick={() => setShowMenu(true)}
+                aria-label={showMenu ? t('close') : t('navDashboard')}
+                aria-expanded={showMenu}
+              >
                 <img
                   src="/icon/burger-menu.svg"
                   alt=""
@@ -72,10 +87,42 @@ export const Header = () => {
           </div>
         </div>
       </header>
-      {showMenu && (
-        <Modal_menu onClose={() => setShowMenu(false)} onOpenRegister={openRegisterFromMenu} />
-      )}
-      {showRegister && <RegisterModal onClose={() => setShowRegister(false)} />}
+      <AnimatePresence>
+        {showMenu && (
+          <Modal_menu
+            onClose={() => setShowMenu(false)}
+            onOpenRegister={openRegisterFromMenu}
+            onOpenLogin={openLoginFromMenu}
+          />
+        )}
+      </AnimatePresence>
+      <AnimatePresence>
+        {showRegister && <RegisterModal onClose={() => setShowRegister(false)} />}
+      </AnimatePresence>
+      <AnimatePresence>
+        {showLogin && (
+          <AuthModalPanel
+            title={{ ru: 'Рады видеть вас', en: 'Welcome back' }}
+            description={{
+              ru: 'Войдите, чтобы продолжить работу с личным кабинетом.',
+              en: 'Sign in to continue to your account.',
+            }}
+            labelledBy="mobile-login-title"
+            onClose={() => setShowLogin(false)}
+          >
+            {language => (
+              <LoginForm
+                language={language}
+                onRegister={() => {
+                  setShowLogin(false);
+                  setShowRegister(true);
+                }}
+                onLoginSuccess={() => setShowLogin(false)}
+              />
+            )}
+          </AuthModalPanel>
+        )}
+      </AnimatePresence>
     </>
   );
 };

@@ -2,10 +2,11 @@
 'use client';
 import { X } from 'lucide-react';
 import { useEffect } from 'react';
-import { Language } from '../Language';
 import { Trade } from '../../Tradecomp/Tradecomp';
+import { useLanguage } from '@/shared/i18n/LanguageProvider';
 
 export const TradeModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) => {
+  const { t } = useLanguage();
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = 'hidden';
@@ -33,7 +34,7 @@ export const TradeModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () =
               }}
               className="hover:underline transition-all"
             >
-              О нас
+              {t('navAbout')}
             </a>
             <a
               href="#calc"
@@ -44,7 +45,7 @@ export const TradeModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () =
               }}
               className="hover:underline transition-all"
             >
-              Калькулятор
+              {t('navCalculator')}
             </a>
             <a
               href="#feedback"
@@ -55,7 +56,7 @@ export const TradeModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () =
               }}
               className="hover:underline transition-all"
             >
-              Отзывы
+              {t('navReviews')}
             </a>
             <a
               href="#dashboard"
@@ -66,7 +67,7 @@ export const TradeModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () =
               }}
               className="hover:underline transition-all"
             >
-              Панель управления
+              {t('navDashboard')}
             </a>
           </div>
 
@@ -75,9 +76,6 @@ export const TradeModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () =
               <button>
                 <img src="/img/Vector-Photoroom1.svg" alt="Logo" />
               </button>
-            </div>
-            <div className="flex items-center gap-[10px]">
-              <Language />
             </div>
             <button
               onClick={onClose}
@@ -89,7 +87,7 @@ export const TradeModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () =
         </div>
 
         <h1 className="lg:text-[52px] text-[25px] text-center lg:text-left lg:mb-[50px] lg:mt-[30px] mb-[20px] text-white">
-          История обменов
+          {t('exchangeHistory')}
         </h1>
 
         <div className="w-full flex flex-wrap gap-6">

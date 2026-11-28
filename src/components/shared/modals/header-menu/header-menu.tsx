@@ -1,26 +1,59 @@
 'use client';
+import { useEffect } from 'react';
 import { ArrowRight, X } from 'lucide-react';
-import { Language } from '../Language';
+import { motion, useReducedMotion } from 'framer-motion';
+import { useLanguage } from '@/shared/i18n/LanguageProvider';
 
 type Props = {
   onClose: () => void;
   onOpenRegister: () => void;
+  onOpenLogin: () => void;
 };
 
-const ModalMenu = ({ onClose, onOpenRegister }: Props) => {
+const ModalMenu = ({ onClose, onOpenRegister, onOpenLogin }: Props) => {
+  const { t } = useLanguage();
+  const shouldReduceMotion = useReducedMotion();
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose();
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [onClose]);
   const handleNavClick = () => {
     onClose();
   };
+  const navigationItems = [
+    { label: t('navAbout'), href: '/#our-team' },
+    { label: t('navDashboard'), href: '#' },
+    { label: t('navCalculator'), href: '/#calc' },
+    { label: t('navReviews'), href: '/#feedback' },
+  ];
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-60 z-50 flex items-start pt-[40px] justify-center px-4">
-      <div className="bg-[#1A1A1A] rounded-[30px] w-full  px-4 sm:px-6 py-6 relative text-white">
+    <motion.div
+      className="fixed inset-0 z-[55] bg-black/45 px-3 pt-[112px] sm:px-5 lg:hidden"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: shouldReduceMotion ? 0 : 0.16 }}
+      onClick={onClose}
+    >
+      <motion.div
+        role="menu"
+        className="ml-auto max-h-[calc(100dvh-128px)] w-full max-w-[420px] overflow-y-auto rounded-[24px] border border-white/10 bg-[#1A1A1A]/95 px-4 py-5 text-white shadow-2xl shadow-black/50 backdrop-blur-xl"
+        initial={shouldReduceMotion ? false : { opacity: 0, y: -12, scale: 0.96 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8, scale: 0.97 }}
+        transition={{ duration: shouldReduceMotion ? 0 : 0.22, ease: 'easeOut' }}
+        onClick={event => event.stopPropagation()}
+      >
         {/* Шапка */}
         <div className="flex items-center gap-[10px] pb-[20px]">
           <div className="flex items-center gap-[10px]">
             <button className="w-[47px] h-[47px] rounded-[55px] border border-[#383838] !bg-white flex justify-center items-center">
               <img src="/img/Vector-Photoroom1.svg" alt="Logo" />
             </button>
-            <Language />
           </div>
           <button
             onClick={onClose}
@@ -30,23 +63,15 @@ const ModalMenu = ({ onClose, onOpenRegister }: Props) => {
           </button>
         </div>
 
-        <nav className="flex flex-col gap-3 text-[12px]">
-          {['О нас', 'Панель управления', 'Калькулятор', 'Отзывы'].map(item => (
+        <nav className="flex flex-col gap-3 text-[12px]" aria-label="Mobile navigation">
+          {navigationItems.map(item => (
             <a
-              key={item}
-              href={
-                item === 'Калькулятор'
-                  ? '/#calc'
-                  : item === 'Отзывы'
-                    ? '/#feedback'
-                    : item === 'О нас'
-                      ? '/#our-team'
-                      : '#'
-              }
+              key={item.label}
+              href={item.href}
               className="w-full h-[35px] flex items-center justify-between rounded-[35px] border border-[#383838] backdrop-blur-[121px] bg-white/10 px-4 py-3"
               onClick={handleNavClick}
             >
-              <span>{item}</span>
+              <span>{item.label}</span>
               <ArrowRight size={14.5} />
             </a>
           ))}
@@ -60,8 +85,12 @@ const ModalMenu = ({ onClose, onOpenRegister }: Props) => {
         </div>
 
         <div className="mt-6 flex flex-col gap-3 text-[12px]">
-          <button className="bg-white w-full h-[57px] text-black rounded-[55px]">
-            Войти в систему
+          <button
+            type="button"
+            className="bg-white w-full h-[57px] text-black rounded-[55px]"
+            onClick={onOpenLogin}
+          >
+            {t('signIn')}
           </button>
           <button
             className="bg-[#0164EB] w-full h-[57px] rounded-[55px] font-light"
@@ -70,11 +99,11 @@ const ModalMenu = ({ onClose, onOpenRegister }: Props) => {
               onOpenRegister();
             }}
           >
-            Зарегистрироваться
+            {t('signUp')}
           </button>
         </div>
-      </div>
-    </div>
+        </motion.div>
+      </motion.div>
   );
 };
 
