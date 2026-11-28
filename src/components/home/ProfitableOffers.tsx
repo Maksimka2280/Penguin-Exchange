@@ -63,7 +63,7 @@ export function ProfitableOffers() {
       className="relative mt-[80px] min-h-[410px] overflow-hidden rounded-[55px] px-4 py-6 sm:px-7 lg:px-[40px]"
       style={{
         backgroundImage:
-          "linear-gradient(90deg, rgba(12, 15, 20, 0.98), rgba(12, 15, 20, 0.82)), url('/img/backroundImg.png')",
+          'linear-gradient(90deg, rgba(12, 15, 20, 0.98), rgba(12, 15, 20, 0.82)), url(\'/img/backroundImg.png\')',
         backgroundSize: 'cover',
         backgroundPosition: 'center',
       }}
